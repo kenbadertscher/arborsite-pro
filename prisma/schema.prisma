@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String
+  service   String?
+  message   String?
+  consent   Boolean
+  createdAt DateTime @default(now())
+}
+
+model EstimateRequest {
+  id          String   @id @default(cuid())
+  name        String
+  phone       String
+  email       String
+  service     String
+  address     String
+  city        String
+  description String?
+  urgency     String   @default("standard")
+  createdAt   DateTime @default(now())
+}
+
+model ReviewRequest {
+  id            String    @id @default(cuid())
+  customerName  String
+  customerEmail String?
+  customerPhone String?
+  jobDate       DateTime?
+  sentAt        DateTime  @default(now())
+  clickedAt     DateTime?
+  platform      String?
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("customer")
+  createdAt DateTime @default(now())
+}
